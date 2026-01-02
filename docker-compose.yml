@@ -1,0 +1,13 @@
+---
+services:
+  app:
+    image: node:24.8.0-trixie
+    container_name: node24
+    user: "${UID:-root}:${GID:-root}"
+    ports:
+      - 5173:5173
+    volumes:
+      - .:/work
+    working_dir: /work
+    tty: true
+    restart: always
